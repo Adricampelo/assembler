@@ -53,4 +53,46 @@ class AssemblerTest {
                 () -> Assembler.translateAInstruction("LOOP")
         );
     }
+
+
+    @Test
+    void deveTraduzirCInstructionComDestino() {
+        assertEquals(
+                "1110110000010000",
+                Assembler.translateCInstruction("D", "A", "")
+        );
+
+        assertEquals(
+                "1111110000010000",
+                Assembler.translateCInstruction("D", "M", "")
+        );
+
+        assertEquals(
+                "1110001100001000",
+                Assembler.translateCInstruction("M", "D", "")
+        );
+    }
+
+    @Test
+    void deveTraduzirCInstructionComSalto() {
+        assertEquals(
+                "1110101010000111",
+                Assembler.translateCInstruction("", "0", "JMP")
+        );
+
+        assertEquals(
+                "1110001100000001",
+                Assembler.translateCInstruction("", "D", "JGT")
+        );
+    }
+
+    @Test
+    void deveTraduzirCInstructionComDestinoEsalto() {
+        assertEquals(
+                "1110001100010001",
+                Assembler.translateCInstruction("D", "D", "JGT")
+        );
+    }
+
+
 }

@@ -1,3 +1,5 @@
+import code.Code;
+import parser.Parser;
 
 public class Assembler {
 
@@ -22,4 +24,18 @@ public class Assembler {
 
         return String.format("%16s", binary).replace(' ', '0');
     }
+
+
+    public static String translateCInstruction(
+            String dest,
+            String comp,
+            String jump
+    ) {
+        return "111"
+                + Code.comp(comp)
+                + Code.dest(dest)
+                + Code.jump(jump);
+    }
+
+
 }

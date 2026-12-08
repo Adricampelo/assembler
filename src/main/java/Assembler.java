@@ -26,7 +26,6 @@ public class Assembler {
         return String.format("%16s", binary).replace(' ', '0');
     }
 
-
     public static String translateCInstruction(
             String dest,
             String comp,
@@ -37,7 +36,9 @@ public class Assembler {
                 + Code.dest(dest)
                 + Code.jump(jump);
     }
-        public static void firstPass(Parser parser, SymbolTable symbolTable) {
+
+
+    public static void firstPass(Parser parser, SymbolTable symbolTable) {
         int rom = 0;
 
         while (parser.hasMoreInstructions()) {
@@ -51,5 +52,21 @@ public class Assembler {
         }
     }
 
+
+    public static String translateAInstruction(String symbol, SymbolTable symbolTable) {
+        if (symbol.matches("\\d+")) {
+            return translateAInstruction(symbol);
+        }
+
+        int address;
+
+        if (symbolTable.contains(symbol)) {
+            address = symbolTable.getAddress(symbol);
+        } else {
+            address = symbolTable.addVariable(symbol);
+        }
+
+        return translateAInstruction(String.valueOf(address));
+    }
 
 }

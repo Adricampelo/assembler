@@ -1,6 +1,6 @@
 
 import parser.Parser;
-
+import symboltable.SymbolTable;
 import java.io.BufferedWriter;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -31,6 +31,12 @@ public class Main {
 
         Path outputPath = inputPath.resolveSibling(outputName);
 
+                SymbolTable symbolTable = new SymbolTable();
+
+        // 1 passagem: só os rótulos importam.
+        Assembler.firstPass(new Parser(inputPath.toString()), symbolTable);
+
+        //2 passagem: gera o código.
         Parser parser = new Parser(inputPath.toString());
 
         try (BufferedWriter writer = Files.newBufferedWriter(outputPath)) {
@@ -45,7 +51,8 @@ public class Main {
 
                     case "A_INSTRUCTION":
                         machineCode = Assembler.translateAInstruction(
-                                parser.symbol()
+                                parser.symbol(),
+                                symbolTable
                         );
                         break;
 

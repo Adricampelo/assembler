@@ -1,5 +1,6 @@
 import code.Code;
 import parser.Parser;
+import symboltable.SymbolTable;
 
 public class Assembler {
 
@@ -35,6 +36,19 @@ public class Assembler {
                 + Code.comp(comp)
                 + Code.dest(dest)
                 + Code.jump(jump);
+    }
+        public static void firstPass(Parser parser, SymbolTable symbolTable) {
+        int rom = 0;
+
+        while (parser.hasMoreInstructions()) {
+            parser.advance();
+
+            if (parser.instructionType().equals("L_INSTRUCTION")) {
+                symbolTable.addEntry(parser.symbol(), rom);
+            } else {
+                rom++;
+            }
+        }
     }
 
 

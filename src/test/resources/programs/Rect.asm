@@ -1,4 +1,3 @@
-// Retangulo de 16 pixels de largura e R0 de altura
    @0
    D=M
    @INFINITE_LOOP

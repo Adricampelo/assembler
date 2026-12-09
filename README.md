@@ -151,3 +151,5 @@ O histórico segue commits atômicos, com mensagens descritivas. A tag `etapa1` 
 | 2     | `SymbolTable`, primeira passagem, resolução de símbolos e variáveis, testes dos programas   |
 
 ## Vídeo de Apresentação
+
+https://youtu.be/LDeTrjzBkII
